@@ -2,7 +2,7 @@
 
 在 Windows 桌面版 Word、Excel 和 PowerPoint 中共用一套字体收藏。选中文字，点一次 **开始 → FontDock → 收藏** 的图标，就能分别设置中英文的字体。
 
-[下载最新版安装包](https://github.com/TsuruHuang/FontDock/releases/latest/download/FontDock-Setup.exe) · [版本记录](https://github.com/TsuruHuang/FontDock/releases) · [反馈问题](https://github.com/TsuruHuang/FontDock/issues)
+[下载最新版安装包](https://github.com/TsuruHuang/FontDock/releases/latest/download/FontDock-Setup.exe) · [版本记录](https://github.com/TsuruHuang/FontDock/releases) · [反馈问题](https://github.com/TsuruHuang/FontDock/issues) · [MITNC-1.0](LICENSE)
 
 ## 安装
 
@@ -53,7 +53,7 @@ Excel 分段写入缺少字形的字体时，可能在保存后出现文本异�
 
 ## 从源码构建
 
-在 Windows PowerShell 中进入仓库根目录运行以下命令。生成的 DLL 和单文件安装包位于 `dist`。构建使用 .NET Framework 自带的 C# 编译器。
+在 Windows PowerShell 中进入仓库根目录运行以下命令。生成的 DLL 和单文件安装包位于 `dist`。构建使用 .NET Framework 自带的 C# 编译器。新构建的 DLL 和安装包均嵌入许可全文，`dist/LICENSE.txt` 可随文件一起分发。
 
 ```powershell
 .\Build.ps1
@@ -69,3 +69,11 @@ Excel 分段写入缺少字形的字体时，可能在保存后出现文本异�
 ```
 
 `tests/ExcelCases.csv` 的末列记录修复前的历史现象，供回归测试对照。测试运行 38 个插件用例，跳过 4 个直接调用 Excel 的历史对照。
+
+## 许可证
+
+FontDock 采用 [MIT + NO CLAUDE 许可证（MITNC-1.0）](LICENSE)，也称 MIT-NC。这里的 NC 指 No Claude。适用本许可的独立用户可以使用、修改、再分发和商用。再分发时须保留版权声明、许可声明和第 2 节的限制。
+
+第 2 节排除了 Anthropic 及条款列明的相关方。独立用户为自身目的选择工具的范围见第 2(c) 节。由于存在针对特定主体的限制，本项目属于源码可用软件。具体条款以仓库内的 [LICENSE](LICENSE) 为准。
+
+许可证模板来自 [the-shop/mitnc](https://github.com/the-shop/mitnc/blob/5230ebdd3ca877695d18482a0c079fd1074df595/LICENSE)。

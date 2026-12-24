@@ -7,6 +7,8 @@ if (-not (Test-Path -LiteralPath $compiler)) { throw '.NET Framework 4.x C# comp
 $output = Join-Path $PSScriptRoot 'dist'
 New-Item -Path $output -ItemType Directory -Force | Out-Null
 $assembly = Join-Path $output 'FontDock.dll'
+$license = (Resolve-Path -LiteralPath (Join-Path $PSScriptRoot 'LICENSE')).Path
+$licenseResource = "/resource:$license,FontDock.LICENSE.txt"
 if ($PackageTestedSha256) {
     $sha = [Security.Cryptography.SHA256]::Create()
     try {
@@ -19,7 +21,7 @@ if ($PackageTestedSha256) {
     $references = '/reference:System.Windows.Forms.dll,System.Drawing.dll,System.Xml.Linq.dll,System.Runtime.Serialization.dll,Microsoft.CSharp.dll'
     $wpf = Join-Path (Split-Path -Parent $compiler) 'WPF'
     $fontReferences = "/reference:$wpf\PresentationCore.dll,$wpf\WindowsBase.dll"
-    & $compiler /nologo /target:library /platform:anycpu /optimize+ /codepage:65001 /warnaserror+ $references $fontReferences "/out:$assembly" $sources
+    & $compiler /nologo /target:library /platform:anycpu /optimize+ /codepage:65001 /warnaserror+ $references $fontReferences $licenseResource "/out:$assembly" $sources
     if ($LASTEXITCODE -ne 0) { throw "FontDock compilation failed ($LASTEXITCODE)." }
 }
 $version = [Reflection.AssemblyName]::GetAssemblyName($assembly).Version
@@ -40,6 +42,7 @@ try {
     }
     $setupSource = Join-Path $PSScriptRoot 'setup\Setup.cs'
     $resources = @(
+        $licenseResource
         "/resource:$assembly,FontDock.Setup.Payload.dll"
         "/resource:$install,FontDock.Setup.Install.ps1"
         "/resource:$uninstall,FontDock.Setup.Uninstall.ps1"
@@ -50,4 +53,6 @@ try {
 } finally {
     Remove-Item -LiteralPath $versionSource -Force -ErrorAction SilentlyContinue
 }
-Get-Item -LiteralPath $assembly, $setup | Select-Object FullName, Length
+$licenseCopy = Join-Path $output 'LICENSE.txt'
+Copy-Item -LiteralPath $license -Destination $licenseCopy -Force
+Get-Item -LiteralPath $assembly, $setup, $licenseCopy | Select-Object FullName, Length
