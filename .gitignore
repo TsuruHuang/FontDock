@@ -1,0 +1,14 @@
+/dist/
+/tests/work/
+.vs/
+*.user
+*.suo
+*.log
+*.bak
+*.pfx
+*.snk
+.env
+favorites.json
+preferences.json
+Thumbs.db
+Desktop.ini
